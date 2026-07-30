@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider-Man Theme Button</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        button {
+            border: none;
+            position: relative;
+            /* Width and height are now controlled dynamically by the hidden image inside to prevent distortion */
+            padding: 0;
+            z-index: 2;
+            -webkit-mask: url('spider.png') no-repeat center;
+            mask: url('spider.png') no-repeat center;
+            /* Mask will now perfectly fit the button without squishing because the aspect ratios match perfectly */
+            -webkit-mask-size: 100% 100%;
+            mask-size: 100% 100%;
+            cursor: pointer;
+            background-color: #E23636;
+            transform: translateY(32px);
+            transition: all 0.5s ease;
+            /* Flex layout ensures the button wraps tightly around the image */
+            display: inline-flex; 
+            justify-content: center;
+            align-items: center;
+        }
+
+        button:after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            box-shadow: 0px 0 0 0 rgba(0, 0, 0, 0);
+            transition: all 2s ease;
+        }
+
+        button:hover:after {
+            box-shadow: 0px -52px 224px 48px rgba(0, 79, 158, 0.6);
+        }
+
+        button span {
+            position: absolute;
+            width: 100%;
+            font-size: 20px;
+            font-family: 'Arial Black', sans-serif;
+            font-weight: 900;
+            left: 50%;
+            top: 37.4%;
+            letter-spacing: 8px;
+            text-align: center;
+            transform: translate(-50%,-50%);
+            color: #000;
+            transition: all 2s ease;
+            z-index: 3;
+        }
+
+        button:hover span {
+            color: #E23636;
+        }
+
+        button:before {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 100%;
+            background-color: #000;
+            left: 50%;
+            top: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 1s ease;
+            z-index: 1;
+        }
+
+        button:hover:before {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<button>
+    <!-- This invisible image forces the button to maintain the exact 800px width and correct natural height. 
+         This eliminates the squishing AND shrinks the hover trigger area to strictly hug your image. -->
+    <img src="spider.png" alt="" style="width: 800px; height: auto; opacity: 0; pointer-events: none; display: block;">
+    
+    <span>SPIDER-MAN</span>
+</button>
+
+</body>
+</html>
